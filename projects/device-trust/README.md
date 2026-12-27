@@ -1,44 +1,34 @@
 # Device Trust Studio
 
-An independent, interactive product portfolio project by Ruining Sun.
+An independent interactive product project by Ruining Sun.
 
-[Open the live project](https://reneed.github.io/projects/device-trust/) · [Professional portfolio](https://reneed.github.io/)
+[Run the project](https://reneed.github.io/projects/device-trust/) · [Professional portfolio](https://reneed.github.io/)
 
-## Product goal
+## Experience
 
-Explore how fictional phone assurance, device context, and customer intent can support risk-aware verification journeys for digital payments, wallets, and sign-in. The focus is on explainable routes, accessible recovery, security and customer friction — not a production fraud score.
+Device Trust Studio illustrates how phone assurance, device context and customer intent can inform a verification journey. A fictional mobile banking app and an assurance console run side by side. Select a preset scenario and use the mobile app to send a sample payment, set up a fictional wallet card, or sign in. Watch the console status, simulated evidence, route and event log update as you advance through the app.
 
-Choose one of six synthetic cases, edit the inputs, and compare two illustrative policy approaches. All outcomes are next-step **verification routes**, never identity or payment approval.
+- Trusted session: complete normal fictional verification.
+- New device or unavailable phone context: complete an independent simulated verification.
+- Conflicting evidence or unconfirmed intent: hold the request for review, with no completion path in that session.
+
+The verification button is a fictional state transition only. It does not perform real authentication or authorize payment.
 
 ## Run locally
 
-No package installation, build step, paid service, or API key is needed. From this directory, open `index.html` in a modern browser. Alternatively run:
+No dependencies, build step, login, paid API or network access are required. Open `index.html` in a modern browser, or run `python3 -m http.server 8000` and visit http://localhost:8000/.
 
-```sh
-python3 -m http.server 8000
-# open http://localhost:8000/
-```
+## Source
 
-## Code and tests
+- `index.html`: responsive product UI, embedded walkthrough and product notes
+- `app.js`: interactive customer journey and event-console state transitions
+- `engine.js`: separate fictional routing model
+- `engine.test.js`: automated tests for the model; run `node --test engine.test.js`
+- `walkthrough.mp4`: captioned walkthrough using captured screens from the running product
+- `walkthrough.jpg`: video poster
 
-- `index.html`: accessible, responsive interactive product, inputs, evidence cards, policy comparison and product brief.
-- `engine.js`: separate deterministic example-routing model, synthetic cases, reason explanations and workload summaries, usable from a browser or Node.
-- `engine.test.js`: dependency-free Node.js tests, including all supported input combinations and invalid input.
+## Product observations
 
-Run:
+A real program would track confirmed fraud loss, legitimate customer completion, incremental verification rate, false-positive reviews, recovery success, and resolution time. Missing or conflicting context cannot be interpreted as proof of fraud or customer intent. Production deployment would need validated sources, secure backend infrastructure, privacy and consent review, real authentication and fraud controls, accessible recovery, and operational governance.
 
-```sh
-node --test engine.test.js
-```
-
-## Product considerations
-
-**Problem:** Verify customer requests with appropriate assurance while minimizing unnecessary checks. A single phone signal cannot establish customer identity or consent.
-
-**Hypothesis:** Combining independently assessed evidence with context and customer intent can support better verification routing. Unknown or missing data requires a suitable alternative; it is not a fraud verdict.
-
-**Measurement:** In a real pilot, evaluate confirmed fraud loss, transaction completion, false-positive reviews, additional verification rates, recovery success, and resolution time. The displayed comparisons count six fictional cases only. They are not evidence of fraud reduction or comparative policy effectiveness.
-
-**Production boundary:** A real service needs consent and privacy review, validated signal providers, secure backend authentication and risk systems, accessibility and recovery plans, oversight, incident handling and controls independent of this concept.
-
-All code, scenario categories, and example routes here are fictional educational artifacts. No employer data, network/SIM/device access, private risk rules, production credentials, integrations, or real transactions are included. This is not security advice or an authentication system.
+All accounts, actions, money, signals, scenarios, and outcomes are fictional. The code is an educational simulation and does not contain employer data, production risk logic, SIM/network access, private security mechanisms, real payments or security credentials.
