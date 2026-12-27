@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f6f8">
+<meta name="description" content="An interactive, fictional product project exploring device and phone assurance, customer intent, and explainable verification routing.">
+<title>Device Trust Studio — Ruining Sun</title>
+<style>
+:root{--ink:#172233;--muted:#5e6b7c;--paper:#f4f6f8;--line:#dfe5ec;--blue:#2555a4;--surface:#fff;--dark:#162b45;--green:#13674f;--green-bg:#e5f4ed;--amber:#8f5411;--amber-bg:#fff0d7;--red:#a33336;--red-bg:#fae8e8;--radius:20px;--font:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.58 var(--font);-webkit-font-smoothing:antialiased}button,select{font:inherit}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #5279d6;outline-offset:4px}button{cursor:pointer}
+.wrap{width:calc(100% - 72px);max-width:1160px;margin:auto}.top{position:sticky;top:0;z-index:5;background:#f4f6f8ec;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:65px}.nav .brand{font-weight:730;font-size:19px;color:var(--ink);letter-spacing:-.04em}.nav .links{display:flex;align-items:center;gap:24px;font-size:13px;font-weight:620}.nav .links a{color:var(--ink)}.nav .links .source{border:1px solid #aebccd;border-radius:24px;padding:7px 13px}.intro{padding:63px 0 35px}.eyebrow{font-weight:700;letter-spacing:.13em;text-transform:uppercase;font-size:11px;color:#4c6690;margin:0 0 12px}.intro h1{font-size:clamp(48px,7.5vw,88px);line-height:.99;letter-spacing:-.07em;margin:0 0 18px;max-width:850px}.lede{font-size:clamp(18px,2.4vw,24px);line-height:1.45;color:var(--muted);max-width:830px;margin:0}.notice{display:flex;gap:12px;align-items:flex-start;color:#3f5269;border:1px solid #cfdaea;background:#e9eff8;border-radius:14px;padding:13px 17px;margin:26px 0 0;max-width:100%;font-size:13px}.notice b{white-space:nowrap}
+h2,h3,p{margin-top:0}h2{font-size:30px;line-height:1.12;letter-spacing:-.045em;margin-bottom:12px}h3{font-size:19px;line-height:1.2;letter-spacing:-.025em;margin-bottom:8px}.section-title{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:14px}.section-title h2{margin:0}.sub{color:var(--muted);font-size:14px;margin:0 0 18px}.scenario-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:16px}.scenario{border:1px solid var(--line);background:#fff;text-align:left;border-radius:14px;padding:14px;min-height:82px;color:var(--ink);transition:border .15s,background .15s}.scenario strong{display:block;font-weight:680;margin-bottom:3px}.scenario span{display:block;color:var(--muted);font-size:12px;line-height:1.35}.scenario[aria-pressed=true]{border-color:#426fb2;background:#e9f0fc;box-shadow:inset 0 0 0 1px #426fb2}.scenario:hover{border-color:#426fb2}.studio-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:16px;align-items:stretch}.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;min-width:0}.panel-head{display:flex;align-items:start;justify-content:space-between;gap:15px;margin-bottom:16px}.panel-head h3{font-size:22px;margin:0 0 6px}.panel-head p{color:var(--muted);font-size:13px;margin:0}.reset{border:0;background:none;padding:0;color:#285b9b;font-weight:660;font-size:13px;white-space:nowrap}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field label{display:block;font-weight:650;font-size:13px;margin-bottom:6px}.field select{width:100%;border:1px solid #c6d0dc;border-radius:10px;background:#f8fafc;color:var(--ink);padding:10px 30px 10px 10px;min-height:44px}.field .help{font-size:11px;color:var(--muted);margin:6px 0 0;line-height:1.43}.policy-set{border:0;padding:0;margin:22px 0 0}.policy-set legend{font-weight:690;font-size:13px;margin-bottom:9px}.policies{display:grid;grid-template-columns:1fr 1fr;gap:7px}.policies label{font-size:13px;line-height:1.3;border:1px solid #d0dae5;border-radius:12px;background:#fafbfd;padding:10px;display:flex;align-items:center;gap:8px;cursor:pointer}.policies input{margin:0;accent-color:#2555a4}.policies label:has(input:checked){border-color:#426fb2;background:#e9f0fc}.policy-note{font-size:12px;color:var(--muted);margin:9px 0 0}.result-panel{background:#132b46;border-color:#132b46;color:white;display:flex;flex-direction:column}.result-panel .panel-head p{color:#b4c9e1}.result{padding:18px;border-radius:16px;background:var(--green-bg);color:#154f41;display:flex;align-items:center;gap:15px;margin-bottom:18px}.result[data-tone=amber]{background:var(--amber-bg);color:#7d480d}.result[data-tone=red]{background:var(--red-bg);color:#952e31}.result-icon{width:42px;height:42px;border:1px solid currentColor;display:grid;place-items:center;border-radius:50%;font-size:23px;flex:none;font-weight:700}.result small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.09em}.result h3{font-size:clamp(22px,3vw,30px);letter-spacing:-.045em;margin:4px 0 3px}.result p{font-size:13px;line-height:1.4;margin:0}.result-label{font-size:12px;letter-spacing:.1em;font-weight:700;text-transform:uppercase;color:#a9bdd5;margin:0 0 6px}.reasons{padding-left:19px;margin:0 0 16px;font-size:13px;color:#edf3f9}.reasons li{margin-bottom:5px}.next{border-top:1px solid #ffffff21;padding-top:13px;margin-top:auto;font-size:13px;color:#dce7f4}.next strong{display:block;font-size:12px;color:#a9bdd5;text-transform:uppercase;letter-spacing:.09em;margin-bottom:3px}
+.evidence{margin-top:16px}.evidence-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.signal{padding:14px;border-radius:12px;border:1px solid var(--line);background:#f8fafc}.signal-top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:8px}.signal-top strong{font-size:13px}.pill{padding:3px 8px;border-radius:100px;font-size:11px;font-weight:650;white-space:nowrap}.pill.consistent{background:var(--green-bg);color:var(--green)}.pill.uncertain{background:var(--amber-bg);color:var(--amber)}.pill.conflict{background:var(--red-bg);color:var(--red)}.signal p{margin:0;font-size:12px;color:var(--muted);line-height:1.5}
+.journey{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center;padding:14px 0 0}.stage{padding:14px;border:1px solid var(--line);border-radius:13px;background:#f8fafc;min-height:77px;display:flex;flex-direction:column;justify-content:center}.stage small{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em}.stage strong{font-size:14px;font-weight:680;line-height:1.34}.stage:last-child{background:#e9f0fc;border-color:#c5d7f2}.chevron{font-size:19px;color:#8796a9}
+.section{padding:55px 0 0}.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}.compare h3{font-size:20px}.bar{display:flex;height:18px;overflow:hidden;border-radius:6px;background:#e6ebf2;margin:18px 0;gap:2px}.bar span{min-width:0}.bar-standard{background:#349477}.bar-stepup{background:#e3a644}.bar-review{background:#c45a59}.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:stretch}.metric{display:flex;flex-direction:column;gap:4px}.metric strong{font-size:29px;line-height:1;letter-spacing:-.05em}.metric small{margin:0;color:var(--muted);line-height:1.3;font-size:12px}.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:15px}.legend span{display:flex;align-items:center;gap:6px}.dot{width:9px;height:9px;border-radius:2px}.comparison-note{font-size:13px;color:var(--muted);margin:12px 0 0}
+.brief{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.brief .panel{padding:26px}.brief p,.brief ul{color:var(--muted);margin-bottom:0;font-size:14px;line-height:1.65}.brief ul{padding-left:19px}.brief li+li{margin-top:6px}.brief .wide{grid-column:1/-1}.source-strip{margin-top:48px;padding:29px 0;background:#e7edf5;border-top:1px solid #d9e1ed}.source-strip .wrap{display:flex;justify-content:space-between;gap:22px;align-items:center}.source-strip h2{font-size:23px;margin:0 0 5px}.source-strip p{margin:0;color:var(--muted);font-size:13px}.source-links{display:flex;gap:13px;flex-wrap:wrap;font-weight:650;font-size:13px}.footer{font-size:12px;color:var(--muted);padding:23px 0}.footer .wrap{display:flex;justify-content:space-between;gap:12px}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:8px;background:white;padding:8px;z-index:10}.visually-hidden{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}
+@media(max-width:850px){.wrap{width:calc(100% - 44px)}.studio-grid{grid-template-columns:1fr}.intro{padding-top:44px}.field-grid{gap:18px}.result-panel{min-height:320px}.section{padding-top:40px}}
+@media(max-width:600px){.wrap{width:calc(100% - 30px)}.nav .links{gap:12px}.nav .links a:first-child{display:none}.nav .brand{font-size:17px}.nav{min-height:58px}.intro{padding:35px 0 25px}.intro h1{font-size:48px}.notice{display:block}.notice b{display:block;margin-bottom:3px}.scenario-list{grid-template-columns:repeat(2,minmax(0,1fr))}.scenario{padding:11px}.scenario strong{font-size:13px}.scenario span{font-size:11px}.field-grid{grid-template-columns:1fr;gap:13px}.panel{padding:18px}.evidence-grid,.compare,.brief{grid-template-columns:1fr}.journey{grid-template-columns:1fr;gap:5px}.chevron{transform:rotate(90deg);justify-self:center;line-height:15px}.stage{min-height:0;padding:10px}.policies{grid-template-columns:1fr}.brief .wide{grid-column:auto}.source-strip .wrap,.footer .wrap{flex-direction:column;align-items:flex-start}.section-title{align-items:start;flex-direction:column;gap:4px}h2{font-size:27px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top"><nav class="wrap nav" aria-label="Project navigation"><a class="brand" href="../../">Ruining Sun</a><div class="links"><a href="#brief">Product brief</a><a class="source" href="https://github.com/reneed/reneed.github.io/tree/main/projects/device-trust" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></nav></header>
+<main id="main">
+<div class="wrap intro">
+<p class="eyebrow">Product project · Digital trust / fraud prevention</p>
+<h1>Device Trust Studio.</h1>
+<p class="lede">How can phone assurance help strengthen a digital device's trust context without adding unnecessary friction? Explore an explainable verification journey for payments, wallets and sign-in.</p>
+<div class="notice"><b>Fictional simulation</b><span>All evidence and scenarios are synthetic. No real phone number, SIM, network, device, identity, bank data or payment is accessed. This project illustrates product trade-offs, not a production fraud model or payment approval.</span></div>
+</div>
+<section class="wrap" aria-labelledby="studio-title">
+<div class="section-title"><h2 id="studio-title">Interactive studio</h2></div>
+<p class="sub">Choose a scenario, adjust the inputs and see how the suggested verification route changes.</p>
+<div id="scenarios" class="scenario-list" role="group" aria-label="Fictional scenario"></div>
+<div class="studio-grid">
+<section class="panel" aria-labelledby="inputs-title">
+<div class="panel-head"><div><h3 id="inputs-title">Scenario inputs</h3><p id="scenario-caption">Returning customer</p></div><button id="reset" class="reset" type="button">Reset</button></div>
+<div class="field-grid">
+<div class="field"><label for="journey">Customer journey</label><select id="journey"><option value="payment">Send a payment</option><option value="wallet">Add a card to a wallet</option><option value="sign-in">Sign in</option></select><p class="help">The type of action the fictional customer requests.</p></div>
+<div class="field"><label for="device">Device context</label><select id="device"><option value="recognized">Recognized device</option><option value="new">New device</option><option value="unknown">Unknown history</option></select><p class="help">Illustrative familiarity, not device attestation.</p></div>
+<div class="field"><label for="phone">Phone assurance</label><select id="phone"><option value="corroborated">Corroborated context</option><option value="unavailable">Unavailable</option><option value="conflicting">Conflicting evidence</option></select><p class="help">A fictional external assurance signal; never sole proof of identity.</p></div>
+<div class="field"><label for="intent">Customer intent</label><select id="intent"><option value="established">Established</option><option value="unestablished">Not established</option></select><p class="help">A synthetic assertion; actual consent must be verified separately.</p></div>
+</div>
+<fieldset class="policy-set"><legend>Illustrative routing policy</legend><div class="policies"><label><input type="radio" name="policy" value="adaptive" checked> Adaptive routing</label><label><input type="radio" name="policy" value="independent"> Independent check for all</label></div><p class="policy-note">Neither policy approves a payment or replaces real authentication.</p></fieldset>
+</section>
+<section class="panel result-panel" aria-labelledby="result-title">
+<div class="panel-head"><div><h3 id="result-title">Verification route</h3><p>Suggested next step · fictional policy</p></div></div>
+<div id="decision" class="result" data-tone="green" aria-live="polite"><div id="result-icon" class="result-icon" aria-hidden="true">✓</div><div><small id="result-journey"></small><h3 id="result-label"></h3><p id="result-message"></p></div></div>
+<p class="result-label">Why this route?</p><ul id="reasons" class="reasons"></ul>
+<p class="next"><strong>Next customer step</strong><span id="next-step"></span></p>
+</section>
+</div>
+<section class="panel evidence" aria-labelledby="evidence-title">
+<div class="panel-head"><div><h3 id="evidence-title">Evidence &amp; customer journey</h3><p>Show the reason behind the route, not an opaque score.</p></div></div>
+<div id="evidence-grid" class="evidence-grid"></div>
+<div class="journey" aria-label="Illustrative verification flow"><div class="stage"><small>Request</small><strong id="journey-label"></strong></div><span class="chevron" aria-hidden="true">→</span><div class="stage"><small>Assurance</small><strong>Review fictional context</strong></div><span class="chevron" aria-hidden="true">→</span><div class="stage"><small>Next step</small><strong id="route-label"></strong></div></div>
+</section>
+</section>
+<section class="wrap section" id="tradeoffs" aria-labelledby="tradeoffs-title">
+<div class="section-title"><h2 id="tradeoffs-title">Security × customer friction</h2></div>
+<p class="sub">Compare routing policies across six predefined fictional cases. These are route counts, not fraud loss, catch-rate, conversion or production performance metrics.</p>
+<div class="compare" id="comparison"></div>
+<div class="legend"><span><i class="dot bar-standard"></i>Standard verification</span><span><i class="dot bar-stepup"></i>Additional verification</span><span><i class="dot bar-review"></i>Pause &amp; review</span></div>
+<p class="comparison-note" id="comparison-note"></p>
+</section>
+<section class="wrap section" id="brief" aria-labelledby="brief-title">
+<div class="section-title"><h2 id="brief-title">Product brief</h2></div><p class="sub">A product leader's decisions: what to build, why it matters, and how to validate it.</p>
+<div class="brief">
+<article class="panel"><h3>The problem</h3><p>Digital transactions need trustworthy context. Extra verification on every request can frustrate legitimate customers, while relying on one signal creates fragile trust. A product strategy must account for both.</p></article>
+<article class="panel"><h3>The hypothesis</h3><p>Independent phone assurance and device context could help guide verification when joined with customer intent and other controls. Missing evidence should lead to an accessible alternate path, not an automatic fraud label.</p></article>
+<article class="panel"><h3>What success would mean</h3><ul><li>Lower confirmed fraud loss per legitimate volume.</li><li>Maintain completion, accessibility and customer recovery.</li><li>Track false-positive reviews, step-up rates and resolution time.</li><li>Monitor privacy, signal availability and operational failures.</li></ul></article>
+<article class="panel"><h3>What to test before launch</h3><ul><li>Validate data provenance, consent and threat assumptions.</li><li>Run a controlled pilot with independently assessed fraud and customer outcomes.</li><li>Evaluate missing-signal, new-device and recovery journeys.</li><li>Agree on rollback and oversight with risk, security and operations.</li></ul></article>
+<article class="panel wide"><h3>Scope and architecture</h3><p>This client-side project separates synthetic input, a transparent routing engine, a customer journey, and a policy comparison. Production use would require independently validated signals, robust authentication and transaction risk controls, secure backend infrastructure, and privacy review. This project contains no production logic, employer IP, telecom integrations or genuine customer data.</p></article>
+</div>
+</section>
+</main>
+<section class="source-strip"><div class="wrap"><div><h2>Inspect the implementation.</h2><p>Plain HTML, CSS and JavaScript. No build step, account or external service.</p></div><div class="source-links"><a href="https://github.com/reneed/reneed.github.io/tree/main/projects/device-trust" target="_blank" rel="noopener noreferrer">Project files ↗</a><a href="https://github.com/reneed/reneed.github.io/blob/main/projects/device-trust/engine.js" target="_blank" rel="noopener noreferrer">Decision engine ↗</a><a href="https://github.com/reneed/reneed.github.io/blob/main/projects/device-trust/engine.test.js" target="_blank" rel="noopener noreferrer">Tests ↗</a></div></div></section>
+<footer class="footer"><div class="wrap"><span>Independent portfolio project by Ruining Sun. Views are my own.</span><a href="../../">Back to portfolio ↑</a></div></footer>
+<script src="engine.js"></script>
+<script>
+(function(){
+  'use strict';
+  const api=window.DeviceTrust;
+  if(!api){document.getElementById('result-label').textContent='Project engine did not load';return;}
+  const {SCENARIOS,JOURNEYS,decide,summarize}=api;
+  const el=id=>document.getElementById(id);
+  const fields=['journey','device','phone','intent'];
+  let selected=SCENARIOS[0].id;
+  const scenarioButtons=new Map();
+  function text(id,value){el(id).textContent=value;}
+  function element(name,className,content){const n=document.createElement(name);if(className)n.className=className;if(content!==undefined)n.textContent=content;return n;}
+  function currentInputs(){return Object.fromEntries(fields.map(key=>[key,el(key).value]));}
+  function currentPolicy(){return document.querySelector('input[name=policy]:checked').value;}
+  function loadScenario(s,clearPolicy=false){
+    selected=s.id; for(const key of fields)el(key).value=s[key];
+    if(clearPolicy)document.querySelector('input[name=policy][value=adaptive]').checked=true;
+    update();
+  }
+  function update(){
+    const input=currentInputs(), policy=currentPolicy(), result=decide(input,policy);
+    const selectedScenario=SCENARIOS.find(s=>s.id===selected);
+    const exact=selectedScenario&&fields.every(key=>selectedScenario[key]===input[key]);
+    for(const [id,btn] of scenarioButtons)btn.setAttribute('aria-pressed',String(Boolean(exact&&id===selected)));
+    text('scenario-caption',exact?selectedScenario.title:'Custom scenario');
+    el('decision').dataset.tone=result.tone;
+    text('result-icon',{green:'✓',amber:'!',red:'‖'}[result.tone]);
+    text('result-journey',result.journey);text('result-label',result.label);text('result-message',result.message);text('next-step',result.next);
+    el('reasons').replaceChildren(...result.reasons.map(reason=>element('li','',reason)));
+    el('evidence-grid').replaceChildren(...result.evidence.map(signal=>{
+      const card=element('article','signal'), top=element('div','signal-top');
+      top.append(element('strong','',signal.name),element('span','pill '+signal.status,{consistent:'Consistent',uncertain:'Needs context',conflict:'Conflict'}[signal.status]));
+      card.append(top,element('p','',signal.description));return card;
+    }));
+    text('journey-label',JOURNEYS[input.journey]);text('route-label',result.label);
+  }
+  function comparison(){
+    const root=el('comparison');root.replaceChildren();
+    const policies=[['adaptive','Adaptive routing'],['independent','Independent check for all']];
+    const categories=[['standard','Standard verification'],['stepup','Additional verification'],['review','Pause & review']];
+    for(const [policy,label] of policies){
+      const counts=summarize(SCENARIOS,policy), total=SCENARIOS.length;
+      const card=element('article','panel');card.append(element('h3','',label),element('p','sub',total+' fictional cases'));
+      const bar=element('div','bar');bar.setAttribute('aria-hidden','true');
+      const numbers=element('div','metric-row');
+      for(const [key,name] of categories){
+        const segment=element('span','bar-'+key);segment.style.width=(100*counts[key]/total)+'%';segment.style.display=counts[key]?'block':'none';bar.append(segment);
+        const metric=element('div','metric');metric.append(element('strong','',String(counts[key])),element('small','',name));numbers.append(metric);
+      }
+      card.append(bar,numbers);root.append(card);
+    }
+    const a=summarize(SCENARIOS,'adaptive'), b=summarize(SCENARIOS,'independent');
+    const delta=b.stepup-a.stepup;
+    text('comparison-note','In this fictional set, independent checking adds '+delta+' additional verification '+(delta===1?'case':'cases')+' while review volume remains unchanged. This is a routing trade-off, not evidence of lower fraud.');
+  }
+  SCENARIOS.forEach(s=>{
+    const btn=element('button','scenario');btn.type='button';btn.setAttribute('aria-pressed','false');btn.append(element('strong','',s.title),element('span','',s.subtitle));btn.addEventListener('click',()=>loadScenario(s));scenarioButtons.set(s.id,btn);el('scenarios').append(btn);
+  });
+  fields.forEach(key=>el(key).addEventListener('change',update));
+  document.querySelectorAll('input[name=policy]').forEach(r=>r.addEventListener('change',update));
+  el('reset').addEventListener('click',()=>loadScenario(SCENARIOS[0],true));
+  loadScenario(SCENARIOS[0]);comparison();
+})();
+</script>
+</body>
+</html>
