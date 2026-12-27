@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruining Sun — Product & Technology Leader</title>
+<meta name="description" content="Ruining Sun is a product and technology leader focused on digital identity, authentication, fraud prevention, and customer trust.">
+<meta name="theme-color" content="#f5f5f3">
+<meta property="og:title" content="Ruining Sun — Product & Technology Leader">
+<meta property="og:description" content="Building technology that earns trust.">
+<meta property="og:type" content="website">
+<style>
+:root{
+ --ink:#181b21;--muted:#62666e;--line:#dedfdf;--paper:#f5f5f3;--white:#fff;--blue:#2055bd;--navy:#101d36;--radius:26px;
+ --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;color:var(--ink);background:var(--paper);font-family:var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}a{color:inherit;text-decoration:none}button{font:inherit}a:focus-visible,button:focus-visible{outline:3px solid #7ba8ff;outline-offset:5px;border-radius:7px}::selection{background:#c9dafa;color:#14274b}img{max-width:100%}
+.wrap{max-width:1160px;width:calc(100% - 96px);margin:auto}.nav-wrap{max-width:1160px;width:calc(100% - 96px);margin:auto}.topbar{position:sticky;z-index:20;top:0;background:rgba(245,245,243,.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(23,26,33,.07)}.nav-wrap{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-size:20px;font-weight:750;letter-spacing:-.8px;white-space:nowrap}.navlinks{display:flex;align-items:center;gap:30px;font-size:13px;font-weight:540;color:#51555d}.navlinks>a:hover,.navlinks>a[aria-current]{color:#13161b}.navlinks .connect{border:1px solid #c4c8cd;border-radius:30px;padding:9px 15px;color:var(--ink)}.navlinks .connect:hover{background:var(--ink);color:white;border-color:var(--ink)}.menu-toggle{display:none;background:none;border:0;padding:10px;cursor:pointer}.menu-toggle span{display:block;background:var(--ink);width:23px;height:2px;margin:5px 0}
+.hero{padding:92px 0 80px}.hero-layout{display:grid;grid-template-columns:1.04fr .96fr;gap:52px;align-items:center}.eyebrow{margin:0 0 20px;color:var(--muted);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}.hero h1{font-size:clamp(68px,8vw,116px);line-height:.9;letter-spacing:-.089em;margin:0 0 25px;font-weight:750}.hero h1 span{display:block}.hero h1 .surname{color:#476486}.hero-lead{font-weight:640;font-size:clamp(26px,3.25vw,42px);letter-spacing:-.035em;line-height:1.16;margin:0 0 16px;max-width:650px}.hero-summary{font-size:18px;line-height:1.63;color:var(--muted);margin:0;max-width:540px}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:31px}.btn{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 19px;border-radius:30px;font-size:14px;font-weight:620;transition:transform .2s,background .2s}.btn:hover{transform:translateY(-2px)}.btn-primary{background:var(--ink);color:white}.btn-primary:hover{background:#3c4350}.btn-plain{color:#2e4e80;padding-left:8px}.arrow{display:inline-block;font-size:17px;font-weight:400;transition:transform .2s}.btn:hover .arrow,.article:hover .arrow{transform:translate(2px,-2px)}
+.hero-visual{position:relative;border-radius:36px;min-height:500px;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 65% 32%,#577aaf 0,#274668 36%,#152842 68%,#101b2a 100%);box-shadow:0 18px 70px rgba(24,44,70,.13);display:flex;align-items:flex-end;padding:38px;color:white}
+.hero-visual:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(155deg,transparent 34%,rgba(1,8,20,.61) 88%)}
+.orbit{position:absolute;z-index:-1;inset:5% 0 22%;display:grid;place-items:center;pointer-events:none;transform:rotate(-13deg)}.ring{position:absolute;width:var(--w);aspect-ratio:1.7;border-radius:50%;border:1px solid rgba(217,234,255,.62);transform:rotate(var(--r));box-shadow:0 0 26px rgba(140,196,252,.17),inset 0 0 18px rgba(140,196,252,.08)}.ring:nth-child(1){--w:74%;--r:0deg}.ring:nth-child(2){--w:74%;--r:29deg}.ring:nth-child(3){--w:74%;--r:58deg}.ring:nth-child(4){--w:74%;--r:87deg}.ring:nth-child(5){--w:74%;--r:116deg}.ring:nth-child(6){--w:74%;--r:145deg}.orb{width:16%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 36% 28%,#eff7ff,#aec9fb 22%,#6388c3 47%,#203758 77%);box-shadow:0 0 48px rgba(149,200,255,.55)}.visual-label{width:100%;border-top:1px solid rgba(255,255,255,.28);padding-top:20px;display:flex;justify-content:space-between;align-items:end;gap:20px}.visual-label strong{font-size:32px;line-height:1.04;letter-spacing:-.045em;font-weight:680}.visual-label span{font-size:11px;color:#d4dfef;text-transform:uppercase;letter-spacing:.14em;text-align:right;line-height:1.5}
+.identity-bar{border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;padding:23px 0;margin-top:65px}.identity-bar div{display:flex;flex-direction:column;gap:5px}.identity-bar div+div{border-left:1px solid var(--line);padding-left:30px}.identity-bar small{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:650}.identity-bar strong{font-size:16px;letter-spacing:-.02em}
+.section{padding:86px 0}.section-heading{display:grid;grid-template-columns:1.14fr .86fr;align-items:end;gap:42px;margin-bottom:34px}.section .eyebrow{margin-bottom:15px}.section h2{font-size:clamp(37px,5.8vw,70px);line-height:.98;font-weight:700;letter-spacing:-.062em;margin:0}.section-intro{color:var(--muted);font-size:18px;line-height:1.58;margin:0;max-width:500px}.intro-band{background:#fff}.about-body{display:grid;grid-template-columns:1.05fr .95fr;gap:58px;align-items:start;margin-top:28px}.about-copy{font-size:22px;line-height:1.62;letter-spacing:-.025em;margin-top:0;color:#3d414a}.about-copy p{margin:0 0 17px}.quote{padding:32px;border-radius:var(--radius);background:#eff2f6;min-height:230px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}.quote blockquote{font-size:clamp(27px,3.25vw,43px);font-weight:680;line-height:1.13;letter-spacing:-.045em;margin:0;color:#2c4466}.quote a{font-size:13px;color:#3c5a86;font-weight:600;align-self:flex-start}.quote a:hover{text-decoration:underline}
+.expertise-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.expert{background:white;border:1px solid rgba(23,26,33,.03);border-radius:var(--radius);padding:30px 32px;display:flex;flex-direction:column;min-height:236px}.expert:nth-child(1){background:#e5ebf3}.expert:nth-child(4){background:#1c3049;color:white}.expert:nth-child(4) p{color:#d2dce9}.expert-symbol{width:46px;height:46px;border-radius:15px;background:#e9edf2;color:#365778;display:grid;place-items:center;margin-bottom:31px;font-size:21px;font-weight:600}.expert:nth-child(1) .expert-symbol{background:rgba(255,255,255,.7)}.expert:nth-child(4) .expert-symbol{background:#384d68;color:white}.expert h3{font-size:26px;letter-spacing:-.045em;line-height:1.1;margin:0 0 9px}.expert p{margin:0;line-height:1.55;font-size:16px;color:var(--muted);max-width:450px}
+.experience{background:#fff}.exp-grid{display:grid;grid-template-columns:1fr .85fr;gap:16px}.exp-card{padding:34px 35px;border:1px solid #e2e3e5;border-radius:var(--radius);display:flex;flex-direction:column;justify-content:space-between;min-height:326px}.exp-card .meta{font-size:13px;color:#656c77;font-weight:650;letter-spacing:.07em;text-transform:uppercase}.exp-card h3{font-size:clamp(29px,3.5vw,43px);line-height:1.06;letter-spacing:-.05em;margin:27px 0 12px}.exp-card .role{font-size:18px;font-weight:600;color:#405e83;margin:0 0 15px}.exp-card p{color:var(--muted);line-height:1.6;font-size:16px;margin:0}.community{background:#f1f2f0;border:0}.community .number{font-size:clamp(55px,7vw,86px);letter-spacing:-.075em;line-height:1;display:block;font-weight:730;color:#14191f;margin-top:16px}.community h3{font-size:25px;margin:6px 0 11px}.community .subtle-link{margin-top:14px;display:inline-block;color:#315d97;font-size:13px;font-weight:600}
+.education-list{border-top:1px solid var(--line)}.degree{padding:26px 0;display:grid;grid-template-columns:120px 1fr;gap:20px;border-bottom:1px solid var(--line);align-items:center}.degree .type{font-size:18px;font-weight:650;color:#4d688c}.degree h3{font-size:25px;letter-spacing:-.045em;margin:0 0 6px;line-height:1.18}.degree p{margin:0;color:var(--muted);font-size:15px}
+.insights{background:#fff}.article-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.article{display:flex;flex-direction:column;border:1px solid #e0e3e6;border-radius:var(--radius);padding:28px;min-height:287px;transition:box-shadow .25s,transform .25s}.article:hover{box-shadow:0 14px 36px rgba(20,30,50,.09);transform:translateY(-4px)}.article .article-type{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:#506788;font-weight:650;margin:0 0 19px}.article h3{font-size:25px;letter-spacing:-.043em;line-height:1.17;margin:0 0 14px}.article p{font-size:15px;color:var(--muted);line-height:1.55;margin:0 0 22px}.article-link{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;color:#315b92;font-size:14px;font-weight:630}
+.contact{color:white;background:#152844;padding:87px 0 92px}.contact .eyebrow{color:#c6d7ef}.contact h2{font-size:clamp(46px,7.2vw,92px);line-height:1;letter-spacing:-.07em;margin:0 0 18px;font-weight:700;max-width:900px}.contact p{font-size:20px;line-height:1.55;max-width:650px;color:#d9e2ef;margin:0}.contact .btn{background:#fff;color:#162a46;margin-top:26px}.contact .btn:hover{background:#dbe8f8}.footer{background:#f5f5f3;padding:27px 0;color:#555b64;font-size:12px}.footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}.footer a{font-weight:650}.footer a:hover{text-decoration:underline}.skip{position:absolute;left:-999px;top:4px;z-index:100;background:white;padding:12px;color:var(--ink)}.skip:focus{left:10px}
+@media(max-width:970px){.wrap,.nav-wrap{width:calc(100% - 60px)}.hero-layout{gap:28px}.hero-visual{min-height:445px;padding:27px}.hero{padding-top:70px}.hero h1{font-size:clamp(65px,9vw,100px)}.navlinks{gap:20px}.section{padding:70px 0}.section-heading{grid-template-columns:1fr;gap:18px}.about-body{gap:24px}.article{padding:23px}.article h3{font-size:23px}}
+@media(max-width:720px){.wrap,.nav-wrap{width:calc(100% - 38px)}.nav-wrap{height:62px}.menu-toggle{display:block}.navlinks{display:none;position:absolute;top:62px;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);padding:13px 21px 23px;flex-direction:column;align-items:stretch;gap:0}.navlinks.open{display:flex}.navlinks a{padding:13px 4px}.navlinks .connect{align-self:start;padding:10px 15px;margin-top:8px}.hero{padding:58px 0 44px}.hero-layout{grid-template-columns:1fr;gap:32px}.hero .eyebrow{font-size:11px;margin-bottom:19px}.hero h1{font-size:clamp(69px,15vw,106px);margin-bottom:22px}.hero-lead{font-size:32px}.hero-summary{font-size:17px}.hero-visual{min-height:390px;border-radius:26px;padding:25px}.visual-label strong{font-size:27px}.visual-label span{font-size:10px}.identity-bar{grid-template-columns:1fr;margin-top:32px;gap:0;padding:0}.identity-bar div{padding:15px 0}.identity-bar div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}.section{padding:55px 0}.section-heading{margin-bottom:26px}.section h2{font-size:43px}.section-intro{font-size:17px}.about-body,.expertise-grid,.exp-grid,.article-grid{grid-template-columns:1fr}.about-copy{font-size:19px}.quote{min-height:200px;padding:26px}.expert{min-height:210px;padding:25px}.expert-symbol{margin-bottom:23px}.exp-card{min-height:285px;padding:28px}.article{min-height:235px;padding:26px}.degree{grid-template-columns:64px 1fr;gap:14px;padding:22px 0}.degree .type{font-size:15px}.degree h3{font-size:22px}.contact{padding:62px 0}.contact h2{font-size:51px}.contact p{font-size:18px}.footer .wrap{align-items:start;flex-direction:column}}
+@media(max-width:370px){.hero h1{font-size:61px}.hero-visual{min-height:325px}.hero-lead{font-size:27px}.visual-label strong{font-size:24px}.visual-label span{font-size:9px}.section h2{font-size:37px}.contact h2{font-size:43px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+@media print{body{background:white;color:black}.topbar,.hero-visual,.actions,.footer{display:none}.wrap{width:100%;max-width:unset}.hero,.section,.contact{padding:24px 0}.hero-layout,.section-heading,.about-body,.exp-grid,.expertise-grid,.article-grid{display:block}.hero h1{font-size:50px}.hero h1 span{display:inline}.hero h1 span+span:before{content:" "}.identity-bar{margin-top:18px}.expert,.article,.exp-card,.degree{padding:14px;min-height:auto;margin:9px 0;break-inside:avoid}.contact{background:white;color:black}.contact p{color:black}.contact .eyebrow{color:#333}.contact h2{font-size:35px}.quote{min-height:auto}.expert:nth-child(4){background:#eee;color:black}.expert:nth-child(4) p{color:#333}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <nav class="nav-wrap" aria-label="Main navigation">
+    <a class="brand" href="#top" aria-label="Ruining Sun home">Ruining Sun</a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation menu"><span></span><span></span></button>
+    <div class="navlinks" id="nav-links">
+      <a href="#about">About</a><a href="#expertise">Expertise</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#insights">Insights</a><a class="connect" href="#contact">Connect <span aria-hidden="true">↗</span></a>
+    </div>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow">Product &amp; technology leadership</p>
+          <h1 id="hero-title"><span>Ruining</span><span class="surname">Sun.</span></h1>
+          <p class="hero-lead">Building technology that earns trust.</p>
+          <p class="hero-summary">I bring together technology, product strategy, and human-centered design to make digital experiences safer, simpler, and more trustworthy.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#expertise">Explore my work <span class="arrow" aria-hidden="true">↓</span></a>
+            <a class="btn btn-plain" href="https://www.linkedin.com/in/ruiningsun/" target="_blank" rel="noopener noreferrer">LinkedIn <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="orbit"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="orb"></div></div>
+          <div class="visual-label"><strong>Trust<br>by design.</strong><span>Identity<br>Security<br>Experience</span></div>
+        </div>
+      </div>
+      <div class="identity-bar">
+        <div><small>Current focus</small><strong>Customer Identity &amp; Authentication</strong></div>
+        <div><small>Industry</small><strong>Financial Services &amp; Technology</strong></div>
+        <div><small>Based in</small><strong>Dallas–Fort Worth, Texas</strong></div>
+      </div>
+    </div>
+  </section>
+  <section class="section intro-band" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <p class="eyebrow">About me</p>
+      <h2 id="about-title">Engineer. Product leader.<br>Strategic thinker.</h2>
+      <div class="about-body">
+        <div class="about-copy">
+          <p>My journey spans engineering, software, and business leadership. I work at the intersection of complex technology and the everyday needs of people.</p>
+          <p>In financial services, my focus is turning identity and security capabilities into intuitive products that protect customers while enabling meaningful experiences at scale.</p>
+        </div>
+        <div class="quote">
+          <blockquote>“Trust isn’t a feature; it’s an expectation.”</blockquote>
+          <a href="https://www.linkedin.com/pulse/trusted-identity-distracted-world-why-product-leaders-ruining-sun-h7bac" target="_blank" rel="noopener noreferrer">From my article on trusted identity <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="expertise" aria-labelledby="expertise-title">
+    <div class="wrap">
+      <div class="section-heading"><div><p class="eyebrow">Expertise</p><h2 id="expertise-title">Where I create impact.</h2></div><p class="section-intro">Connecting business goals with technical execution to deliver secure, customer-centered digital products.</p></div>
+      <div class="expertise-grid">
+        <article class="expert"><div class="expert-symbol" aria-hidden="true">◎</div><h3>Identity &amp; Authentication</h3><p>Modern digital credentials, risk-aware authentication, and customer identity experiences designed around confidence.</p></article>
+        <article class="expert"><div class="expert-symbol" aria-hidden="true">◇</div><h3>Fraud Prevention &amp; Trust</h3><p>Balancing security, customer experience, and business outcomes to help protect people from evolving threats.</p></article>
+        <article class="expert"><div class="expert-symbol" aria-hidden="true">↗</div><h3>Product Strategy &amp; Delivery</h3><p>Bridging strategy, engineering, and cross-functional execution to turn complex ideas into products that make a difference.</p></article>
+        <article class="expert"><div class="expert-symbol" aria-hidden="true">✦</div><h3>Technology &amp; Innovation</h3><p>Exploring how emerging technology—including AI—can improve decision-making, efficiency, and the way we build products.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="section experience" id="experience" aria-labelledby="experience-title">
+    <div class="wrap">
+      <div class="section-heading"><div><p class="eyebrow">Experience &amp; leadership</p><h2 id="experience-title">Lead with purpose.</h2></div><p class="section-intro">Deliver products people can depend on. Bring people together to do meaningful work.</p></div>
+      <div class="exp-grid">
+        <article class="exp-card">
+          <div><div class="meta">Current professional chapter</div><h3>JPMorganChase</h3><p class="role">Vice President · Customer Identity &amp; Authentication</p></div>
+          <p>Leading product delivery in the financial services trust and security space, connecting product vision with technology and cross-functional delivery.</p>
+        </article>
+        <article class="exp-card community">
+          <div><div class="meta">Community &amp; culture</div><strong class="number">1,500+</strong><h3>People brought together</h3></div>
+          <div><p>Helped plan and host a Chase Lunar New Year celebration, strengthening community and building connections across the workplace.</p><a class="subtle-link" href="https://www.linkedin.com/in/ruiningsun/" target="_blank" rel="noopener noreferrer">More on LinkedIn <span aria-hidden="true">↗</span></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="education" aria-labelledby="education-title">
+    <div class="wrap">
+      <div class="section-heading"><div><p class="eyebrow">Education</p><h2 id="education-title">Always learning.</h2></div><p class="section-intro">Three degrees. Three perspectives on building and leading technology.</p></div>
+      <div class="education-list">
+        <article class="degree"><span class="type">MBA</span><div><h3>Master of Business Administration</h3><p>William &amp; Mary · Raymond A. Mason School of Business · 2026</p></div></article>
+        <article class="degree"><span class="type">M.S.</span><div><h3>Computer Science</h3><p>Software and technology foundation</p></div></article>
+        <article class="degree"><span class="type">B.S.</span><div><h3>Electronics Engineering</h3><p>Engineering and systems thinking</p></div></article>
+      </div>
+    </div>
+  </section>
+  <section class="section insights" id="insights" aria-labelledby="insights-title">
+    <div class="wrap">
+      <div class="section-heading"><div><p class="eyebrow">Insights</p><h2 id="insights-title">Ideas worth exploring.</h2></div><p class="section-intro">Perspectives on digital identity, customer confidence, and the evolving role of AI in product development.</p></div>
+      <div class="article-grid">
+        <a class="article" href="https://www.linkedin.com/pulse/trusted-identity-distracted-world-why-product-leaders-ruining-sun-h7bac" target="_blank" rel="noopener noreferrer"><p class="article-type">Article · Identity &amp; trust</p><h3>Trusted identity in a distracted world</h3><p>Designing authentication journeys around customer confidence, without sacrificing security or simplicity.</p><span class="article-link">Read article <span class="arrow" aria-hidden="true">↗</span></span></a>
+        <a class="article" href="https://www.linkedin.com/posts/ruiningsun_wmmba-activity-7396262516298985472-q8Jm" target="_blank" rel="noopener noreferrer"><p class="article-type">Perspective · Digital credentials</p><h3>From backend workflow to front-end experience</h3><p>Why digital wallet credentials are changing expectations for identity and authentication products.</p><span class="article-link">Read post <span class="arrow" aria-hidden="true">↗</span></span></a>
+        <a class="article" href="https://www.linkedin.com/posts/ruiningsun_using-three-hours-over-a-weekend-i-built-activity-7452510745788960768-0CkQ" target="_blank" rel="noopener noreferrer"><p class="article-type">Perspective · AI &amp; innovation</p><h3>Building smarter with AI</h3><p>Exploring rapid prototyping, responsible innovation, and how AI shifts the role of human judgment.</p><span class="article-link">Read post <span class="arrow" aria-hidden="true">↗</span></span></a>
+      </div>
+    </div>
+  </section>
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <p class="eyebrow">Connect</p>
+      <h2 id="contact-title">Let's build what's next.</h2>
+      <p>I'm always interested in exchanging ideas about product leadership, technology, and the future of digital trust.</p>
+      <a class="btn" href="https://www.linkedin.com/in/ruiningsun/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span class="arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</main>
+<footer class="footer"><div class="wrap"><span>© 2026 Ruining Sun. Views expressed are my own.</span><a href="#top">Back to top ↑</a></div></footer>
+<script>
+const toggle=document.querySelector('.menu-toggle'), nav=document.querySelector('#nav-links');
+function closeMenu(){ nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open navigation menu'); }
+toggle.addEventListener('click',()=>{const opened=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(opened));toggle.setAttribute('aria-label',opened?'Close navigation menu':'Open navigation menu');});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu()}});
+window.matchMedia('(min-width: 721px)').addEventListener('change',e=>{if(e.matches)closeMenu()});
+</script>
+</body>
+</html>
